@@ -1,0 +1,413 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --togo-deep-red: #881337;
+    --togo-vibrant-red: #e11d48;
+    --togo-royal-purple: #7c3aed;
+    --togo-dark-purple: #1a0b2e;
+    --togo-soft-lavender: #c4b5fd;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #faf7ff;
+    color: #180c2b;
+    transition: background-color 0.35s ease, color 0.35s ease;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: #0b0516;
+    color: #f5f1ff;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Space Grotesk", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.25);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(196, 181, 253, 0.22);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(225, 29, 72, 0.45);
+}
+
+/* =========================================================
+   TOGO Brand Gradients & Glass Surfaces
+   ========================================================= */
+.togo-gradient-primary {
+  background: linear-gradient(135deg, #e11d48 0%, #9333ea 55%, #6d28d9 100%);
+}
+
+.togo-gradient-primary-hover:hover {
+  background: linear-gradient(135deg, #be123c 0%, #7e22ce 55%, #5b21b6 100%);
+}
+
+.togo-gradient-text {
+  background: linear-gradient(120deg, #e11d48 0%, #a855f7 55%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .togo-gradient-text {
+  background: linear-gradient(120deg, #fb7185 0%, #c084fc 52%, #ddd6fe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.togo-glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.dark .togo-glass {
+  background: rgba(22, 11, 41, 0.76);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.togo-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(124, 58, 237, 0.12);
+  box-shadow: 0 10px 30px -12px rgba(76, 5, 25, 0.08), 0 4px 16px -6px rgba(109, 40, 217, 0.06);
+}
+
+.dark .togo-card {
+  background: rgba(25, 13, 46, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(196, 181, 253, 0.13);
+  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(244, 63, 94, 0.04);
+}
+
+/* =========================================================
+   Background Animations (Lightweight GPU-composited)
+   ========================================================= */
+@keyframes togoAuroraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(3%, -4%, 0) scale(1.06) rotate(4deg);
+  }
+  66% {
+    transform: translate3d(-3%, 3%, 0) scale(0.96) rotate(-4deg);
+  }
+}
+
+@keyframes togoAuroraDriftAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  40% {
+    transform: translate3d(-4%, 4%, 0) scale(1.08) rotate(-5deg);
+  }
+  75% {
+    transform: translate3d(4%, -2%, 0) scale(0.95) rotate(3deg);
+  }
+}
+
+@keyframes togoParticleRise {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(14px, -90px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes togoShapeOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes togoShapeOrbitReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes togoGradientFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.togo-aurora-1 {
+  animation: togoAuroraDrift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.togo-aurora-2 {
+  animation: togoAuroraDriftAlt 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.togo-particle {
+  animation: togoParticleRise linear infinite;
+  will-change: transform, opacity;
+}
+
+.togo-orbit-slow {
+  animation: togoShapeOrbit 42s linear infinite;
+  will-change: transform;
+}
+
+.togo-orbit-reverse {
+  animation: togoShapeOrbitReverse 34s linear infinite;
+  will-change: transform;
+}
+
+.togo-animated-gradient {
+  background-size: 200% 200%;
+  animation: togoGradientFlow 8s ease infinite;
+}
+
+/* =========================================================
+   UI, Page & Card Entrance / Micro-interactions
+   ========================================================= */
+@keyframes togoFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes togoPageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes togoLikeBurst {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.38) rotate(-8deg);
+  }
+  70% {
+    transform: scale(0.92) rotate(4deg);
+  }
+  100% {
+    transform: scale(1.1) rotate(0deg);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: togoFadeSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.togo-page-enter {
+  animation: togoPageEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.togo-like-burst {
+  animation: togoLikeBurst 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.togo-btn {
+  position: relative;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.togo-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.togo-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+/* =========================================================
+   TOGO Splash Screen & Logo Reveal Animations
+   ========================================================= */
+@keyframes togoSplashRingDraw {
+  from {
+    stroke-dashoffset: 240;
+    opacity: 0.15;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes togoSplashStrokeIn {
+  from {
+    stroke-dashoffset: 120;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes togoSplashNodePop {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes togoSplashEmblemFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0 18px rgba(225, 29, 72, 0.35));
+  }
+  50% {
+    transform: translateY(-4px) scale(1.03);
+    filter: drop-shadow(0 0 28px rgba(124, 58, 237, 0.55));
+  }
+}
+
+@keyframes togoSplashLetterUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.9);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes togoSplashTaglineFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    letter-spacing: 0.22em;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.12em;
+  }
+}
+
+@keyframes togoProgressSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.togo-splash-ring {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  animation: togoSplashRingDraw 850ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
+}
+
+.togo-splash-stroke {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation: togoSplashStrokeIn 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.togo-splash-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: togoSplashNodePop 480ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.togo-splash-emblem {
+  animation: togoSplashEmblemFloat 2.4s ease-in-out 1100ms infinite;
+}
+
+.togo-splash-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: togoSplashLetterUp 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.togo-splash-tagline {
+  opacity: 0;
+  animation: togoSplashTaglineFade 650ms ease-out 1150ms forwards;
+}
+
+.togo-splash-progress {
+  animation: togoProgressSweep 2.1s cubic-bezier(0.4, 0, 0.2, 1) 150ms forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .togo-aurora-1,
+  .togo-aurora-2,
+  .togo-particle,
+  .togo-orbit-slow,
+  .togo-orbit-reverse,
+  .togo-animated-gradient,
+  .togo-splash-emblem {
+    animation: none !important;
+  }
+}
